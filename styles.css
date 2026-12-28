@@ -649,3 +649,81 @@ a:focus-visible, button:focus-visible {
   .topic-cta, .topic-cta-product { padding: 22px 18px; }
   .topic-cta h2 { font-size: 26px; }
 }
+
+.product-sections { position: relative; padding-block: 94px 108px; }
+.anchor-alias { position: absolute; top: 0; }
+.product-section-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.product-hub-card { display: grid; min-height: 330px; grid-template-columns: .8fr 1.2fr; overflow: hidden; border: 1px solid var(--line); background: #f9f7f0; }
+.hub-art { position: relative; display: grid; min-height: 100%; place-items: center; overflow: hidden; background: #dce5d2; }
+.hub-record { width: 178px; aspect-ratio: 1; border-radius: 50%; background: repeating-radial-gradient(circle at center, #183d34 0 2px, #20493e 3px 4px, #173a32 5px 7px); box-shadow: 0 14px 28px rgba(23,58,50,.2); }
+.hub-note { position: absolute; top: 32px; right: 24px; color: var(--orange); font: 37px var(--serif); transform: rotate(12deg); }
+.hub-count { position: absolute; right: 13px; bottom: 17px; display: grid; width: 50px; height: 50px; place-content: center; border: 1px solid var(--ink); border-radius: 50%; background: var(--yellow); color: var(--ink); font: 7px/1.3 var(--mono); text-align: center; transform: rotate(8deg); }
+.hub-copy { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 26px 23px; }
+.hub-kicker { margin: 0 0 13px; color: #78847b; font: 8px var(--mono); letter-spacing: .06em; }
+.hub-copy h3 { margin: 0; color: var(--ink); font: 34px var(--serif); letter-spacing: -.05em; }
+.hub-copy > p:not(.hub-kicker) { margin: 10px 0 20px; color: #617067; font-size: 11px; line-height: 1.7; }
+.hub-copy .button { min-height: 41px; gap: 12px; padding-inline: 13px; font-size: 9px; }
+.hub-whisky .hub-art { background: #eadfcf; }
+.glass { position: absolute; display: block; width: 74px; height: 105px; border: 2px solid rgba(23,58,50,.75); border-top: 0; border-radius: 4px 4px 19px 19px; background: linear-gradient(to top, rgba(232,95,62,.6) 0 37%, rgba(255,255,255,.26) 38%); box-shadow: inset 6px 0 8px rgba(255,255,255,.22); }
+.glass-one { left: calc(50% - 55px); top: 50%; transform: translate(-50%, -50%) rotate(-9deg); }
+.glass-two { left: calc(50% + 15px); top: 50%; height: 119px; border-radius: 9px 9px 15px 15px; background: linear-gradient(to top, rgba(242,207,87,.55) 0 33%, rgba(255,255,255,.3) 34%); transform: translate(-50%, -50%) rotate(8deg); }
+
+.category-main { padding-block: 31px 100px; }
+.category-header { max-width: 800px; margin: 63px auto 43px; }
+.category-header h1 { margin: 0; color: var(--ink); font: 600 clamp(43px, 6vw, 67px)/1.05 var(--serif); letter-spacing: -.055em; }
+.category-header h1 em { color: var(--orange); }
+.category-header .post-deck { max-width: 650px; }
+.category-article-list { border-top: 1px solid var(--line); }
+.category-article { display: grid; min-height: 83px; grid-template-columns: 46px minmax(0, 1fr) 100px 25px; align-items: center; gap: 12px; border-bottom: 1px solid var(--line); text-decoration: none; transition: background .16s, padding .16s; }
+.category-article:hover { padding-inline: 10px; background: #eeeee5; }
+.category-article-number { color: var(--orange); font: 13px var(--serif); }
+.category-article-copy { display: flex; flex-direction: column; gap: 5px; }
+.category-article-copy b { color: var(--ink); font: 18px var(--serif); }
+.category-article-copy small { color: #778279; font-size: 10px; line-height: 1.5; }
+.category-article-intent { color: #7a857c; font: 7px var(--mono); letter-spacing: .08em; text-align: right; }
+.category-article-arrow { color: var(--orange); font-size: 15px; text-align: right; }
+.category-note { display: flex; align-items: flex-start; gap: 11px; max-width: 720px; margin: 25px auto 0; padding: 16px 18px; background: #e9ebdf; }
+.category-note > span { color: var(--orange); }
+.category-note p { margin: 0; color: #627067; font-size: 10px; line-height: 1.7; }
+.category-back { margin: 35px 0 0; font-size: 10px; }
+.category-back a { color: var(--ink); font-weight: 700; text-decoration-color: var(--orange); text-underline-offset: 3px; }
+.category-product-cta { max-width: 800px; margin: 44px auto 0; }
+.category-product-cta h2 { margin: 0 0 11px; color: var(--ink); font: 30px var(--serif); }
+.category-product-cta > p:not(.eyebrow) { max-width: 500px; color: #5c6c62; font-size: 12px; line-height: 1.75; }
+.category-product-cta .affiliate-disclosure { margin-bottom: 0 !important; }
+
+@media (max-width: 900px) {
+  .product-hub-card { grid-template-columns: 1fr; }
+  .hub-art { min-height: 190px; }
+  .hub-record { width: 145px; }
+  .hub-copy { padding: 20px; }
+}
+
+@media (max-width: 640px) {
+  .product-sections { padding-block: 67px 73px; }
+  .section-heading { align-items: flex-start; flex-direction: column; gap: 14px; margin-bottom: 24px; }
+  .section-heading h2 { font-size: 39px; }
+  .section-heading > p { font-size: 11px; }
+  .product-section-grid { grid-template-columns: 1fr; gap: 12px; }
+  .product-hub-card { grid-template-columns: .78fr 1.22fr; min-height: 270px; }
+  .hub-art { min-height: 270px; }
+  .hub-record { width: 124px; }
+  .hub-note { top: 20px; right: 13px; font-size: 30px; }
+  .hub-count { right: 8px; bottom: 10px; width: 42px; height: 42px; font-size: 6px; }
+  .hub-copy { padding: 17px 13px; }
+  .hub-kicker { font-size: 7px; line-height: 1.5; }
+  .hub-copy h3 { font-size: 26px; }
+  .hub-copy > p:not(.hub-kicker) { margin-block: 8px 14px; font-size: 10px; }
+  .hub-copy .button { min-height: 37px; gap: 7px; padding-inline: 9px; font-size: 8px; }
+  .category-main { padding-block: 23px 70px; }
+  .category-header { margin: 47px auto 29px; }
+  .category-header h1 { font-size: clamp(42px, 12vw, 56px); }
+  .category-header .post-deck { font-size: 13px; }
+  .category-article { min-height: 78px; grid-template-columns: 28px minmax(0, 1fr) 20px; gap: 8px; }
+  .category-article-intent { display: none; }
+  .category-article-copy b { font-size: 16px; }
+  .category-article-copy small { font-size: 9px; }
+  .category-article:hover { padding-inline: 5px; }
+  .category-note { padding: 13px; }
+  .category-product-cta { margin-top: 29px; }
+}
