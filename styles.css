@@ -727,3 +727,13 @@ a:focus-visible, button:focus-visible {
   .category-note { padding: 13px; }
   .category-product-cta { margin-top: 29px; }
 }
+
+.article-video { max-width: 790px; margin: 30px auto 0; }
+.article-video video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 4px; background: var(--ink); object-fit: contain; }
+.video-caption { margin: 9px 0 0; color: #78847b; font: 8px var(--mono); letter-spacing: .1em; }
+.post-header-with-video { margin-top: 32px; }
+
+@media (max-width: 640px) {
+  .article-video { margin-top: 20px; }
+  .post-header-with-video { margin-top: 28px; }
+}
