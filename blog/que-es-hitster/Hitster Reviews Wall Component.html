@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hitster Reviews Wall</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      /* =========================================
+         COPIA ESTE BLOQUE EN TU styles.css
+         ========================================= */
+      .hitster-reviews-section {
+        background-color: #02141a;
+        color: #dce4e7;
+        font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        border-radius: 16px;
+        padding: 2.5rem 1.75rem;
+        margin: 2.5rem 0;
+        overflow: hidden;
+        box-shadow: 0 20px 45px rgba(2, 20, 26, 0.25);
+      }
+
+      .hitster-reviews-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.5rem 2rem;
+        align-items: start;
+        max-width: 960px;
+        margin: 0 auto;
+      }
+
+      .hitster-reviews-col {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+
+      /* Desfase escalonado fiel a la captura */
+      .hitster-reviews-col--offset {
+        margin-top: 2.5rem;
+      }
+
+      .hitster-review-card {
+        background-color: #031c24;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 14px;
+        padding: 1.35rem 1.45rem;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+      }
+
+      .hitster-review-stars {
+        display: flex;
+        gap: 0.3rem;
+        margin-bottom: 0.85rem;
+      }
+
+      .hitster-review-stars svg {
+        width: 18px;
+        height: 18px;
+        fill: #e6007e;
+        flex-shrink: 0;
+      }
+
+      .hitster-review-text {
+        margin: 0;
+        font-size: 0.96rem;
+        line-height: 1.45;
+        color: #d9e1e4;
+        font-weight: 400;
+      }
+
+      .hitster-review-text--muted {
+        color: #8fa0a7;
+      }
+
+      @media (max-width: 700px) {
+        .hitster-reviews-section {
+          padding: 1.75rem 1.1rem;
+        }
+
+        .hitster-reviews-grid {
+          grid-template-columns: 1fr;
+          gap: 1.1rem;
+        }
+
+        .hitster-reviews-col {
+          gap: 1.1rem;
+        }
+
+        .hitster-reviews-col--offset {
+          margin-top: 0;
+        }
+      }
+
+      /* Estilos solo para la vista previa de este archivo */
+      body {
+        margin: 0;
+        padding: 1.5rem;
+        background-color: #f6f3eb;
+      }
+      .preview-wrapper {
+        max-width: 1020px;
+        margin: 0 auto;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="preview-wrapper">
+      <!-- =========================================
+           COPIA ESTE BLOQUE <section> DENTRO DE TU ARTÍCULO
+           ========================================= -->
+      <section class="hitster-reviews-section" aria-label="Opiniones de jugadores de Hitster">
+        <div class="hitster-reviews-grid">
+          <!-- Columna izquierda -->
+          <div class="hitster-reviews-col">
+            <article class="hitster-review-card">
+              <p class="hitster-review-text hitster-review-text--muted">
+                Maravilloso, cantando, riendo, aullando, rugiendo.
+              </p>
+            </article>
+
+            <article class="hitster-review-card">
+              <div class="hitster-review-stars" aria-label="5 de 5 estrellas">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.95 6.08 6.7.95-4.87 4.68 1.17 6.66L12 17.4l-5.95 3.17 1.17-6.66L2.35 9.23l6.7-.95L12 2.2z"/></svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.95 6.08 6.7.95-4.87 4.68 1.17 6.66L12 17.4l-5.95 3.17 1.17-6.66L2.35 9.23l6.7-.95L12 2.2z"/></svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.95 6.08 6.7.95-4.87 4.68 1.17 6.66L12 17.4l-5.95 3.17 1.17-6.66L2.35 9.23l6.7-.95L12 2.2z"/></svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.95 6.08 6.7.95-4.87 4.68 1.17 6.66L12 17.4l-5.95 3.17 1.17-6.66L2.35 9.23l6.7-.95L12 2.2z"/></svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.95 6.08 6.7.95-4.87 4.68 1.17 6.66L12 17.4l-5.95 3.17 1.17-6.66L2.35 9.23l6.7-.95L12 2.2z"/></svg>
+              </div>
+              <p class="hitster-review-text">
+                Me encanta Hitster. Si sabes aunque sea un poco de música, este juego te va a fascinar. Se vuelve súper divertido con amigos y familia, e incluso quienes no son “gamers” se enganchan rápido. Se trata más de pasarla bien y crear recuerdos que de ganar.
+              </p>
+            </article>
+
+            <article class="hitster-review-card">
+              <div class="hitster-review-stars" aria-label="5 de 5 estrellas">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.95 6.08 6.7.95-4.87 4.68 1.17 6.66L12 17.4l-5.95 3.17 1.17-6.66L2.35 9.23l6.7-.95L12 2.2z"/></svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.95 6.08 6.7.95-4.87 4.68 1.17 6.66L12 17.4l-5.95 3.17 1.17-6.66L2.35 9.23l6.7-.95L12 2.2z"/></svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.95 6.08 6.7.95-4.87 4.68 1.17 6.66L12 17.4l-5.95 3.17 1.17-6.66L2.35 9.23l6.7-.95L12 2.2z"/></svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.95 6.08 6.7.95-4.87 4.68 1.17 6.66L12 17.4l-5.95 3.17 1.17-6.66L2.35 9.23l6.7-.95L12 2.2z"/></svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.95 6.08 6.7.95-4.87 4.68 1.17 6.66L12 17.4l-5.95 3.17 1.17-6.66L2.35 9.23l6.7-.95L12 2.2z"/></svg>
+              </div>
+              <p class="hitster-review-text">
+                Muy divertido, pero mi suegra (73) siempre gana ;)
+              </p>
+            </article>
+
+            <article class="hitster-review-card">
+              <div class="hitster-review-stars" aria-label="5 de 5 estrellas">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.95 6.08 6.7.95-4.87 4.68 1.17 6.66L12 17.4l-5.95 3.17 1.17-6.66L2.35 9.23l6.7-.95L12 2.2z"/></svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.95 6.08 6.7.95-4.87 4.68 1.17 6.66L12 17.4l-5.95 3.17 1.17-6.66L2.35 9.23l6.7-.95L12 2.2z"/></svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.95 6.08 6.7.95-4.87 4.68 1.17 6.66L12 17.4l-5.95 3.17 1.17-6.66L2.35 9.23l6.7-.95L12 2.2z"/></svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.95 6.08 6.7.95-4.87 4.68 1.17 6.66L12 17.4l-5.95 3.17 1.17-6.66L2.35 9.23l6.7-.95L12 2.2z"/></svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.95 6.08 6.7.95-4.87 4.68 1.17 6.66L12 17.4l-5.95 3.17 1.17-6.66L2.35 9.23l6.7-.95L12 2.2z"/></svg>
+              </div>
+              <p class="hitster-review-text">
+                Eso es muy gracioso. Está estadísticamente comprobado: si las parejas tienen el mismo gusto musical, duran más juntas.
+              </p>
+            </article>
+          </div>
+
+          <!-- Columna derecha (desfasada) -->
+          <div class="hitster-reviews-col hitster-reviews-col--offset">
+            <article class="hitster-review-card">
+              <div class="hitster-review-stars" aria-label="5 de 5 estrellas">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.95 6.08 6.7.95-4.87 4.68 1.17 6.66L12 17.4l-5.95 3.17 1.17-6.66L2.35 9.23l6.7-.95L12 2.2z"/></svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.95 6.08 6.7.95-4.87 4.68 1.17 6.66L12 17.4l-5.95 3.17 1.17-6.66L2.35 9.23l6.7-.95L12 2.2z"/></svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.95 6.08 6.7.95-4.87 4.68 1.17 6.66L12 17.4l-5.95 3.17 1.17-6.66L2.35 9.23l6.7-.95L12 2.2z"/></svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.95 6.08 6.7.95-4.87 4.68 1.17 6.66L12 17.4l-5.95 3.17 1.17-6.66L2.35 9.23l6.7-.95L12 2.2z"/></svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.95 6.08 6.7.95-4.87 4.68 1.17 6.66L12 17.4l-5.95 3.17 1.17-6.66L2.35 9.23l6.7-.95L12 2.2z"/></svg>
+              </div>
+              <p class="hitster-review-text">
+                Eso es muy gracioso. Está estadísticamente comprobado: si las parejas tienen el mismo gusto musical, duran más juntas.
+              </p>
+            </article>
+
+            <article class="hitster-review-card">
+              <div class="hitster-review-stars" aria-label="5 de 5 estrellas">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.95 6.08 6.7.95-4.87 4.68 1.17 6.66L12 17.4l-5.95 3.17 1.17-6.66L2.35 9.23l6.7-.95L12 2.2z"/></svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.95 6.08 6.7.95-4.87 4.68 1.17 6.66L12 17.4l-5.95 3.17 1.17-6.66L2.35 9.23l6.7-.95L12 2.2z"/></svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.95 6.08 6.7.95-4.87 4.68 1.17 6.66L12 17.4l-5.95 3.17 1.17-6.66L2.35 9.23l6.7-.95L12 2.2z"/></svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.95 6.08 6.7.95-4.87 4.68 1.17 6.66L12 17.4l-5.95 3.17 1.17-6.66L2.35 9.23l6.7-.95L12 2.2z"/></svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.95 6.08 6.7.95-4.87 4.68 1.17 6.66L12 17.4l-5.95 3.17 1.17-6.66L2.35 9.23l6.7-.95L12 2.2z"/></svg>
+              </div>
+              <p class="hitster-review-text">
+                Muy divertido, pero mi suegra (73) siempre gana ;)
+              </p>
+            </article>
+
+            <article class="hitster-review-card">
+              <div class="hitster-review-stars" aria-label="5 de 5 estrellas">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.95 6.08 6.7.95-4.87 4.68 1.17 6.66L12 17.4l-5.95 3.17 1.17-6.66L2.35 9.23l6.7-.95L12 2.2z"/></svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.95 6.08 6.7.95-4.87 4.68 1.17 6.66L12 17.4l-5.95 3.17 1.17-6.66L2.35 9.23l6.7-.95L12 2.2z"/></svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.95 6.08 6.7.95-4.87 4.68 1.17 6.66L12 17.4l-5.95 3.17 1.17-6.66L2.35 9.23l6.7-.95L12 2.2z"/></svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.95 6.08 6.7.95-4.87 4.68 1.17 6.66L12 17.4l-5.95 3.17 1.17-6.66L2.35 9.23l6.7-.95L12 2.2z"/></svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.95 6.08 6.7.95-4.87 4.68 1.17 6.66L12 17.4l-5.95 3.17 1.17-6.66L2.35 9.23l6.7-.95L12 2.2z"/></svg>
+              </div>
+              <p class="hitster-review-text">
+                Me encanta Hitster. Si sabes aunque sea un poco de música, este juego te va a fascinar. Se vuelve súper divertido con amigos y familia, e incluso quienes no son “gamers” se enganchan rápido. Se trata más de pasarla bien y crear recuerdos que de ganar.
+              </p>
+            </article>
+
+            <article class="hitster-review-card">
+              <div class="hitster-review-stars" aria-label="5 de 5 estrellas">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.95 6.08 6.7.95-4.87 4.68 1.17 6.66L12 17.4l-5.95 3.17 1.17-6.66L2.35 9.23l6.7-.95L12 2.2z"/></svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.95 6.08 6.7.95-4.87 4.68 1.17 6.66L12 17.4l-5.95 3.17 1.17-6.66L2.35 9.23l6.7-.95L12 2.2z"/></svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.95 6.08 6.7.95-4.87 4.68 1.17 6.66L12 17.4l-5.95 3.17 1.17-6.66L2.35 9.23l6.7-.95L12 2.2z"/></svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.95 6.08 6.7.95-4.87 4.68 1.17 6.66L12 17.4l-5.95 3.17 1.17-6.66L2.35 9.23l6.7-.95L12 2.2z"/></svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.95 6.08 6.7.95-4.87 4.68 1.17 6.66L12 17.4l-5.95 3.17 1.17-6.66L2.35 9.23l6.7-.95L12 2.2z"/></svg>
+              </div>
+              <p class="hitster-review-text hitster-review-text--muted">
+                Maravilloso, cantando, riendo, aullando, rugiendo.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
