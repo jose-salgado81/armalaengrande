@@ -1223,6 +1223,19 @@ a:focus-visible, button:focus-visible {
   border: 1px solid #d7d9ce;
   background: var(--paper);
 }
+.hitster-review-stars {
+  display: flex;
+  align-items: center;
+  gap: .3rem;
+  margin-bottom: .85rem;
+}
+.hitster-review-stars svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  fill: #e6007e;
+}
 .hitster-review-mark {
   display: grid;
   width: 31px;
