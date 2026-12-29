@@ -1123,6 +1123,10 @@ a:focus-visible, button:focus-visible {
   border-radius: 8px;
   box-shadow: 0 14px 34px rgba(2, 20, 26, .12);
 }
+.article-product-image img,
+.article-product-image figcaption {
+  width: min(100%, 320px);
+}
 .article-feature-image figcaption {
   width: min(100%, 560px);
   margin: 10px auto 0;
