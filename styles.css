@@ -1111,6 +1111,26 @@ a:focus-visible, button:focus-visible {
 .hitster-theme .post-byline span {
   color: var(--orange);
 }
+.article-feature-image {
+  margin: 30px 0 34px;
+}
+.article-feature-image img {
+  display: block;
+  width: min(100%, 560px);
+  height: auto;
+  margin: 0 auto;
+  border: 1px solid rgba(2, 20, 26, .12);
+  border-radius: 8px;
+  box-shadow: 0 14px 34px rgba(2, 20, 26, .12);
+}
+.article-feature-image figcaption {
+  width: min(100%, 560px);
+  margin: 10px auto 0;
+  color: #68776d;
+  font-size: 10px;
+  line-height: 1.6;
+  text-align: center;
+}
 
 @media (max-width: 640px) {
   .hitster-theme .post-header {
