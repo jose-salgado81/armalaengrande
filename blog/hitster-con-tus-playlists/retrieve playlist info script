@@ -1,0 +1,32 @@
+export SPOTIFY_TOKEN="BQDTASzXQkta9mrOZbt7CNnjqZZjW0Uug5m-nNqVB5rCN60sRz8461qJBmhNruVF1O4XE2X9TDHPEWibQx1bBlTy2BopabCqrM8AO_Ln2SiMwy59kZliMsukiBi8tMOfeW9uJDHZEPlo"
+export URL="https://api.spotify.com/v1/playlists/2OfpoWq8RbaSjIim4K9TyR/items?limit=100&offset=0&additional_types=track"
+
+python3 - <<'EOF'
+import os, requests
+
+url = os.environ["URL"]
+headers = {"Authorization": f"Bearer {os.environ['SPOTIFY_TOKEN']}"}
+tracks = []
+
+while url:
+    r = requests.get(url, headers=headers)
+    if r.status_code != 200:
+        print(f"HTTP {r.status_code}: {r.text}")
+        raise SystemExit(1)
+    data = r.json()
+    for e in data.get("items", []):
+        if e.get("is_local"):
+            continue
+        t = e.get("item") or e.get("track")
+        if t and t.get("type") == "track":
+            tracks.append((
+                t.get("name"),
+                ", ".join(a["name"] for a in t.get("artists", [])),
+                (t.get("album") or {}).get("name"),
+                t.get("id"),
+            ))
+    url = data.get("next")
+
+for name, artists, album, tid in tracks:
+    print(f"{artists} - {name} | {album} | {tid}")
+EOF
