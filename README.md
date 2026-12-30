@@ -10,7 +10,7 @@ Abre `index.html` en un navegador o sirve la carpeta con cualquier servidor est�
 
 - `index.html`: portada con las secciones de productos.
 - `productos/hitster/index.html`: índice de cuatro artículos sobre Hitster, incluido HitsterMyPlaylist.
-- `productos/vasos-para-whisky/index.html`: índice de ejemplo para otra categoría.
+- La portada incluye un espacio genérico para anunciar una próxima sección, sin atribuirle un producto.
 - `blog/<slug>/index.html`: una página independiente por artículo.
 - HitsterMyPlaylist está en `/blog/hitstermyplaylist/`; el slug anterior redirige a la página nueva.
 - Los artículos de compra, precio, versiones, contenido y requisitos están consolidados en `/blog/donde-comprar-hitster/`; la guía de juego está en `/blog/que-es-hitster/`. Sus slugs anteriores redirigen permanentemente a esas páginas.
@@ -27,6 +27,6 @@ Para agregar otra categoría, crea `productos/<slug>/index.html`, agrega una tar
 
 ## Enlaces de afiliado
 
-Las búsquedas de muestra de Hitster y vasos para whisky apuntan a Mercado Libre México y no incluyen seguimiento de afiliado. Antes de promocionar, sustituye sus URL por tus enlaces de afiliado y usa el sitio regional correspondiente. Conserva `rel="sponsored noopener noreferrer"` para enlaces afiliados y muestra claramente la divulgación de afiliado.
+Las búsquedas de muestra de Hitster apuntan a Mercado Libre México y no incluyen seguimiento de afiliado. Antes de promocionar, sustituye sus URL por tus enlaces de afiliado y usa el sitio regional correspondiente. Conserva `rel="sponsored noopener noreferrer"` para enlaces afiliados y muestra claramente la divulgación de afiliado.
 
 Los borradores evitan fijar precios, cantidades de componentes o requisitos tecnológicos que pueden cambiar por edición o región. Verifica esos detalles con la información vigente del fabricante y de la publicación antes de publicar o pautar un anuncio.
