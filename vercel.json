@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/blog/hitster-con-tus-playlists/:path*",
+      "destination": "/blog/hitstermyplaylist/:path*",
+      "permanent": true
+    }
+  ]
+}
