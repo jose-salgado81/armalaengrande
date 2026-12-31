@@ -9,7 +9,7 @@ Abre `index.html` en un navegador o sirve la carpeta con cualquier servidor est�
 ## Estructura del contenido
 
 - `index.html`: portada con las secciones de productos.
-- `productos/hitster/index.html`: índice de cuatro artículos sobre Hitster, incluido HitsterMyPlaylist.
+- `productos/hitster/index.html`: índice de cinco artículos sobre Hitster, incluido HitsterMyPlaylist y los unboxings de sus versiones.
 - La portada incluye un espacio genérico para anunciar una próxima sección, sin atribuirle un producto.
 - `blog/<slug>/index.html`: una página independiente por artículo.
 - HitsterMyPlaylist está en `/blog/hitstermyplaylist/`; el slug anterior redirige a la página nueva.

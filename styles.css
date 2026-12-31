@@ -431,6 +431,17 @@ a:focus-visible, button:focus-visible {
 .coming-soon { align-self: flex-start; padding: 6px 8px; border: 1px solid var(--line); color: #778279; font: 8px var(--mono); white-space: nowrap; }
 
 .site-footer { background: #e9ebe3; }
+.footer-policies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  padding-block: 18px;
+  border-top: 1px solid #d5d9d0;
+  color: #64736a;
+  font-size: 10px;
+}
+.footer-policies a { text-decoration: none; }
+.footer-policies a:hover { color: var(--orange); text-decoration: underline; }
 .footer-main { display: flex; min-height: 130px; align-items: center; justify-content: space-between; }
 .brand-footer { font-size: 14px; }
 .footer-main > p { margin: 0; color: #68776d; font-size: 10px; line-height: 1.7; }
@@ -1270,4 +1281,51 @@ a:focus-visible, button:focus-visible {
   .hitster-theme .hitster-reviews-section { margin-top: 36px; }
   .hitster-reviews-grid { grid-template-columns: 1fr; gap: 10px; }
   .hitster-review-card { padding: 16px; }
+}
+
+.policy-main { max-width: 860px; padding-block: 34px 96px; }
+.policy-main .breadcrumbs { margin-bottom: 46px; }
+.policy-header { margin-bottom: 42px; }
+.policy-header .post-kicker { margin-bottom: 18px; }
+.policy-header h1 {
+  max-width: 780px;
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(40px, 6vw, 64px);
+  font-weight: 600;
+  letter-spacing: -.055em;
+  line-height: 1.08;
+}
+.policy-header h1 em { color: var(--orange); font-weight: 600; }
+.policy-updated { margin-top: 20px; color: var(--muted); font: 10px var(--mono); }
+.policy-notice {
+  margin: 28px 0 42px;
+  padding: 20px 22px;
+  border-left: 4px solid var(--orange);
+  background: #e9ebe3;
+  font-size: 13px;
+  line-height: 1.75;
+}
+.policy-notice strong { color: var(--orange); }
+.policy-content { max-width: 760px; }
+.policy-content h2 { margin: 38px 0 14px; font-size: 22px; letter-spacing: -.035em; }
+.policy-content h3 { margin: 26px 0 10px; font-size: 16px; }
+.policy-content p, .policy-content li { color: #4e5e55; font-size: 14px; line-height: 1.85; }
+.policy-content ul { padding-left: 22px; }
+.policy-content li + li { margin-top: 8px; }
+.policy-placeholder {
+  padding: 2px 5px;
+  background: #fff0c2;
+  color: #6b3f00;
+  font-weight: 700;
+}
+.policy-contact { font-weight: 700; }
+
+@media (max-width: 640px) {
+  .footer-policies { gap: 12px 16px; padding-block: 16px; font-size: 9px; }
+  .policy-main { padding-block: 23px 70px; }
+  .policy-main .breadcrumbs { margin-bottom: 34px; }
+  .policy-header { margin-bottom: 32px; }
+  .policy-notice { padding: 16px; }
+  .policy-content h2 { font-size: 20px; }
 }
