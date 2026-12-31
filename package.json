@@ -1,0 +1,8 @@
+{
+  "name": "armala-en-grande",
+  "private": true,
+  "type": "commonjs",
+  "dependencies": {
+    "stripe": "^20"
+  }
+}
