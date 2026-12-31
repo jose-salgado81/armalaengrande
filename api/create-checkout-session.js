@@ -8,7 +8,8 @@ module.exports = async function handler(request, response) {
 
   const secretKey = process.env.STRIPE_SECRET_KEY;
   const publishableKey = process.env.STRIPE_PUBLISHABLE_KEY;
-  if (!secretKey || !publishableKey) {
+  const priceId = process.env.STRIPE_PRICE_ID;
+  if (!secretKey || !publishableKey || !priceId) {
     return response.status(503).json({
       error: "Stripe todavía no está configurado. Revisa STRIPE_INTEGRATION_TODO.md."
     });
@@ -58,7 +59,7 @@ module.exports = async function handler(request, response) {
       return_url: `${process.env.DOMAIN || "https://armalaengrande.vercel.app"}/blog/hitstermyplaylist/comprar/gracias/?session_id={CHECKOUT_SESSION_ID}`,
       line_items: [
         {
-          price: "price_1UsnMPElxzHYjrwM7BwOTtYM",
+          price: priceId,
           quantity: 1
         }
       ]

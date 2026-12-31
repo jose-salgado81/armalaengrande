@@ -2,12 +2,12 @@
 
 The Checkout Session endpoint is at `api/create-checkout-session.js`.
 
-## Replace remaining placeholders
+## Vercel environment variables
 
-- The HitsterMyPlaylist Price ID is configured as `price_1UsnMPElxzHYjrwM7BwOTtYM` (Product ID: `prod_VucbnJiYvPY90r`). Confirm that this price is for $500 MXN before accepting payments.
-- Set `STRIPE_PUBLISHABLE_KEY` to a valid `pk_test_...` or `pk_live_...` key.
-- Set `STRIPE_SECRET_KEY` to a valid `sk_test_...` or `sk_live_...` key.
-- Set `DOMAIN` to the production origin, or keep the fallback only until deployment.
+- Configure `STRIPE_PUBLISHABLE_KEY`, `STRIPE_SECRET_KEY`, `STRIPE_PRICE_ID`, and `DOMAIN` in Vercel for each environment.
+- For Preview, use Stripe sandbox/test keys and the Price ID created in that same sandbox.
+- For Production, use live keys and the live Price ID for HitsterMyPlaylist ($400 MXN). The production Price ID is `price_1UsnMPElxzHYjrwM7BwOTtYM` (Product ID: `prod_VucbnJiYvPY90r`).
+- Set `DOMAIN` to the deployed origin for that environment.
 - Confirm the thank-you URL at `blog/hitstermyplaylist/comprar/gracias/index.html`.
 
 ## Product data still needed
