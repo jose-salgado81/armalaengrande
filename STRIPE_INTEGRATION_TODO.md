@@ -2,9 +2,9 @@
 
 The Checkout Session endpoint is at `api/create-checkout-session.js`.
 
-## Replace placeholders
+## Replace remaining placeholders
 
-- Create a one-time Stripe Price for HitsterMyPlaylist at $500 MXN and replace `price_...` in `api/create-checkout-session.js`.
+- The HitsterMyPlaylist Price ID is configured as `price_1UsnMPElxzHYjrwM7BwOTtYM` (Product ID: `prod_VucbnJiYvPY90r`). Confirmed for the new $400 MXN price.
 - Set `STRIPE_PUBLISHABLE_KEY` to a valid `pk_test_...` or `pk_live_...` key.
 - Set `STRIPE_SECRET_KEY` to a valid `sk_test_...` or `sk_live_...` key.
 - Set `DOMAIN` to the production origin, or keep the fallback only until deployment.

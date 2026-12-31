@@ -58,7 +58,7 @@ module.exports = async function handler(request, response) {
       return_url: `${process.env.DOMAIN || "https://armalaengrande.vercel.app"}/blog/hitstermyplaylist/comprar/gracias/?session_id={CHECKOUT_SESSION_ID}`,
       line_items: [
         {
-          price: "price_...",
+          price: "price_1UsnMPElxzHYjrwM7BwOTtYM",
           quantity: 1
         }
       ]
