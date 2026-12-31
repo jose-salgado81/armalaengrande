@@ -1,5 +1,6 @@
 : "${SPOTIFY_TOKEN:?Set SPOTIFY_TOKEN in your environment before running this script}"
 # HitsterMyPlaylist currently accepts Spotify playlists only.
+# Maximum: 300 songs per playlist; recommended minimum: 100 songs.
 export URL="https://api.spotify.com/v1/playlists/2OfpoWq8RbaSjIim4K9TyR/items?limit=100&offset=0&additional_types=track"
 
 python3 - <<'EOF'
