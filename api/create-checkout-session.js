@@ -1,77 +1,53 @@
-const { Stripe } = require("stripe");
+import Stripe from "stripe";
 
-module.exports = async function handler(request, response) {
-  if (request.method !== "POST") {
-    response.setHeader("Allow", "POST");
-    return response.status(405).json({ error: "Método no permitido." });
-  }
+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
 
-  const secretKey = process.env.STRIPE_SECRET_KEY;
-  const publishableKey = process.env.STRIPE_PUBLISHABLE_KEY;
-  const priceId = process.env.STRIPE_PRICE_ID;
-  if (!secretKey || !publishableKey || !priceId) {
-    return response.status(503).json({
-      error: "Stripe todavía no está configurado. Revisa STRIPE_INTEGRATION_TODO.md."
-    });
+export default async function handler(req, res) {
+  if (req.method !== "POST") {
+    return res.status(405).json({ error: "Method not allowed" });
   }
-
-  const body = request.body || {};
-  const requiredFields = [
-    "customerName",
-    "email",
-    "phone",
-    "state",
-    "address",
-    "spotifyUrl",
-    "hitsterName",
-    "note"
-  ];
-  if (requiredFields.some((field) => !String(body[field] || "").trim())) {
-    return response.status(400).json({ error: "Completa todos los datos obligatorios del pedido." });
-  }
-  if (!String(body.spotifyUrl).startsWith("https://open.spotify.com/playlist/")) {
-    return response.status(400).json({ error: "La playlist debe usar una URL pública de Spotify." });
-  }
-
-  const stripe = new Stripe(secretKey, {
-    apiVersion: "2026-03-25.dahlia"
-  });
 
   try {
+    const { productOption, quantity } = req.body;
+
+    // Example server-side pricing.
+    // Replace these with your actual product options and prices.
+    const prices = {
+      standard: 25000,
+      premium: 40000
+    };
+
+    if (!Object.hasOwn(prices, productOption)) {
+      return res.status(400).json({ error: "Invalid product option" });
+    }
+
+    const qty = Number(quantity);
+
+    if (!Number.isInteger(qty) || qty < 1 || qty > 20) {
+      return res.status(400).json({ error: "Invalid quantity" });
+    }
+
     const session = await stripe.checkout.sessions.create({
-      ui_mode: "form",
       mode: "payment",
-      billing_address_collection: "required",
-      phone_number_collection: { enabled: false },
-      automatic_tax: { enabled: false },
-      submit_type: "auto",
-      shipping_address_collection: { allowed_countries: ["MX"] },
-      name_collection: {
-        individual: { enabled: true }
-      },
-      metadata: {
-        integration_identifier: "custom_embedded_web_0001",
-        spotifyUrl: body.spotifyUrl,
-        hitsterName: body.hitsterName,
-        note: body.note,
-        gift: String(Boolean(body.gift))
-      },
-      return_url: `${process.env.DOMAIN || "https://armalaengrande.vercel.app"}/blog/hitstermyplaylist/comprar/gracias/?session_id={CHECKOUT_SESSION_ID}`,
       line_items: [
         {
-          price: priceId,
-          quantity: 1
+          price_data: {
+            currency: "mxn",
+            product_data: {
+              name: `Custom Product - ${productOption}`
+            },
+            unit_amount: prices[productOption]
+          },
+          quantity: qty
         }
-      ]
+      ],
+      success_url: `${req.headers.origin}/success.html`,
+      cancel_url: `${req.headers.origin}/`
     });
 
-    return response.status(200).json({
-      clientSecret: session.client_secret,
-      publishableKey
-    });
+    return res.status(200).json({ url: session.url });
   } catch (error) {
-    return response.status(500).json({
-      error: error.message || "No se pudo crear la sesión de pago."
-    });
+    console.error(error);
+    return res.status(500).json({ error: "Checkout failed" });
   }
-};
+}

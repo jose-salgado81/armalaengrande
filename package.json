@@ -1,8 +1,7 @@
 {
-  "name": "armala-en-grande",
   "private": true,
-  "type": "commonjs",
+  "type": "module",
   "dependencies": {
-    "stripe": "^20"
+    "stripe": "^20.0.0"
   }
 }
