@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f6f3eb">
-    <meta name="description" content="Personaliza y compra tu HitsterMyPlaylist con una playlist pública de Spotify, nombre, nota y fotografías.">
+    <meta name="description" content="Paga tu HitsterMyPlaylist y envíanos tu playlist, texto y fotografías para personalizarlo.">
     <title>Personalizar y comprar HitsterMyPlaylist — Armala en Grande</title>
     <link rel="stylesheet" href="/styles.css">
     <script src="/script.js" defer></script>
@@ -13,27 +13,101 @@
       .checkout-header { max-width: 760px; margin-bottom: 28px; }
       .checkout-header h1 { margin: 8px 0 14px; font-family: var(--serif); font-size: clamp(38px, 5vw, 62px); line-height: 1.05; }
       .checkout-header p { max-width: 650px; color: #56665d; line-height: 1.7; }
-      .checkout-layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; align-items: start; }
-      .checkout-form, .order-summary { border: 1px solid var(--line); background: #fffdf7; }
-      .checkout-form { padding: 28px; }
-      .order-summary { position: sticky; top: 24px; padding: 24px; }
-      .form-section { margin: 0; padding: 0 0 26px; border: 0; }
-      .form-section + .form-section { padding-top: 26px; border-top: 1px solid var(--line); }
-      .form-section legend { margin-bottom: 16px; padding: 0; font-family: var(--serif); font-size: 26px; font-weight: 700; }
+      .checkout-panel { max-width: 760px; border: 1px solid var(--line); background: #fffdf7; padding: 28px; }
+      .checkout-panel h2 { margin: 0 0 14px; font-family: var(--serif); font-size: 30px; }
+      .checkout-panel p { line-height: 1.7; }
+      .checkout-price { display: flex; justify-content: space-between; max-width: 360px; margin-block: 22px; border-block: 1px solid var(--line); padding-block: 16px; }
+      .checkout-form { max-width: 760px; border: 1px solid var(--line); background: #fffdf7; padding: 28px; }
+      .checkout-form h2 { margin: 0 0 8px; font-family: var(--serif); font-size: 30px; }
       .field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
       .field { display: grid; gap: 7px; margin-bottom: 16px; }
-      .field-grid .field { margin-bottom: 0; }
-      .field label, .field legend { font-size: 12px; font-weight: 700; }
+      .field label { font-size: 12px; font-weight: 700; }
       .field input, .field textarea { width: 100%; border: 1px solid #bfc5ba; border-radius: 3px; background: white; color: var(--ink); font: 14px var(--sans); }
       .field input { height: 46px; padding: 0 12px; }
-      .field textarea { min-height: 100px; resize: vertical; padding: 12px; }
+      .field textarea { min-height: 110px; resize: vertical; padding: 12px; }
       .field input:focus, .field textarea:focus { border-color: var(--ink); outline: 3px solid rgba(232,95,62,.16); }
-      .field-hint { color: var(--muted); font-size: 11px; line-height: 1.5; }
-      .check-field { display: flex; align-items: flex-start; gap: 10px; margin-top: 16px; font-size: 13px; }
-      .check-field input { width: 17px; height: 17px; margin: 2px 0 0; accent-color: var(--orange); }
+      .field-hint { color: var(--muted); font-size: 12px; line-height: 1.5; }
       .file-input { padding: 10px; }
-      .image-preview { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
-      .image-preview img { width: 100%; aspect-ratio: 1; object-fit: cover; border: 1px solid var(--line); border-radius: 3px; }
-      .order-summary h2 { margin: 0 0 18px; font-family: var(--serif); font-size: 28px; }
-      .summary-price { display: flex; align-items: baseline; justify-content: space-between; border-block: 1px solid var(--line); padding-block: 16px; }
-      .summary-price
+      .image-preview { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+      .image-preview img { width: 76px; height: 76px; object-fit: cover; border: 1px solid var(--line); border-radius: 3px; }
+      .form-notice { margin-block: 20px; padding: 14px; background: #f6f3eb; font-size: 13px; line-height: 1.6; }
+      .form-submit { margin-top: 8px; border: 0; cursor: pointer; }
+      [hidden] { display: none !important; }
+      @media (max-width: 640px) {
+        .checkout-panel, .checkout-form { padding: 20px; }
+        .field-grid { grid-template-columns: 1fr; gap: 0; }
+      }
+    </style>
+  </head>
+  <body class="hitster-theme">
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Armala en Grande, inicio"><span class="brand-mark" aria-hidden="true"><span></span></span><span>armala <b>en grande</b></span></a>
+    </header>
+    <main class="checkout-main page-width" id="contenido">
+      <header class="checkout-header" id="checkout-heading">
+        <p class="post-kicker"><span class="eyebrow-dot"></span> HITSTERMYPLAYLIST</p>
+        <h1>Tu música, tus recuerdos, tu juego.</h1>
+        <p>Primero completa el pago seguro en nuestro proveedor. Al regresar aquí podrás enviarnos la playlist, el texto y las fotografías para personalizar tu caja.</p>
+      </header>
+
+      <section class="checkout-panel" id="payment-step" aria-labelledby="payment-title">
+        <h2 id="payment-title">Paso 1: completa tu pago</h2>
+        <p>El precio del producto es <strong>$400 MXN</strong>. El pago se procesa en la página segura del proveedor.</p>
+        <div class="checkout-price"><span>HitsterMyPlaylist</span><strong>$400 MXN</strong></div>
+        <a class="button button-dark" href="https://buy.stripe.com/test_5kQ28seYVboPgGZ4UMejK00">Continuar al pago <span aria-hidden="true">→</span></a>
+      </section>
+
+      <section class="checkout-panel" id="payment-return" aria-labelledby="details-title" hidden>
+        <p class="post-kicker"><span class="eyebrow-dot"></span> SIGUIENTE PASO</p>
+        <h2 id="details-title">Gracias. Cuéntanos cómo personalizar tu juego.</h2>
+        <p>Completa el formulario y se abrirá un correo con tus datos. Adjunta ahí las fotografías elegidas y envíalo. Revisaremos el pago antes de comenzar a preparar tu pedido.</p>
+      </section>
+
+      <form class="checkout-form" id="order-form" hidden>
+        <h2>Datos de tu pedido</h2>
+        <p>Usaremos estos datos para preparar tu producto y contactarte si hace falta aclarar algo.</p>
+        <div class="field-grid">
+          <div class="field">
+            <label for="customer-email">Tu correo</label>
+            <input id="customer-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+          </div>
+          <div class="field">
+            <label for="hitster-name">Nombre o título para la caja</label>
+            <input id="hitster-name" name="hitsterName" type="text" maxlength="80" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="playlist-url">URL de tu playlist pública de Spotify</label>
+          <input id="playlist-url" name="spotifyUrl" type="url" inputmode="url" placeholder="https://open.spotify.com/playlist/..." required>
+          <span class="field-hint">Aceptamos playlists públicas de Spotify.</span>
+        </div>
+        <div class="field">
+          <label for="personal-note">Texto o dedicatoria para incluir</label>
+          <textarea id="personal-note" name="note" maxlength="300" required></textarea>
+          <span class="field-hint">Máximo 300 caracteres.</span>
+        </div>
+        <div class="field">
+          <label for="photos">Fotografías para la caja (1 a 4 archivos JPG o PNG)</label>
+          <input class="file-input" id="photos" name="photos" type="file" accept="image/jpeg,image/png" multiple required>
+          <span class="field-hint">Las fotos no se cargan automáticamente. Cuando se abra tu correo, adjunta los archivos seleccionados antes de enviarlo.</span>
+          <div class="image-preview" id="image-preview" aria-live="polite"></div>
+        </div>
+        <label class="check-field" for="is-gift">
+          <input id="is-gift" name="gift" type="checkbox">
+          <span>Es un regalo.</span>
+        </label>
+        <p class="form-notice">Al continuar, se abrirá tu aplicación de correo con el texto del pedido. Revisa los datos, adjunta las fotos y envía el mensaje a <a href="mailto:admin@hitstermyplaylist.com">admin@hitstermyplaylist.com</a>.</p>
+        <button class="button button-dark form-submit" type="submit">Preparar correo con mi pedido <span aria-hidden="true">→</span></button>
+        <p id="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </main>
+    <script>
+      if (new URLSearchParams(window.location.search).get("payment") === "success") {
+        document.querySelector("#payment-step").hidden = true;
+        document.querySelector("#payment-return").hidden = false;
+        document.querySelector("#order-form").hidden = false;
+      }
+    </script>
+  </body>
+</html>

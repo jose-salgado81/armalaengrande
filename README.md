@@ -13,6 +13,7 @@ Abre `index.html` en un navegador o sirve la carpeta con cualquier servidor est�
 - La portada incluye un espacio genérico para anunciar una próxima sección, sin atribuirle un producto.
 - `blog/<slug>/index.html`: una página independiente por artículo.
 - HitsterMyPlaylist está en `/blog/hitstermyplaylist/`; el slug anterior redirige a la página nueva.
+- El pago de HitsterMyPlaylist usa un enlace alojado; configura su URL de regreso como `https://armalaengrande.vercel.app/blog/hitstermyplaylist/comprar/?payment=success` para abrir el formulario de personalización. El formulario prepara un correo manual: el cliente debe adjuntar las fotos seleccionadas antes de enviarlo. Sustituye el enlace de prueba en `blog/hitstermyplaylist/comprar/index.html` antes de aceptar pagos reales.
 - Los artículos de compra, precio, versiones, contenido y requisitos están consolidados en `/blog/donde-comprar-hitster/`; la guía de juego está en `/blog/que-es-hitster/`. Sus slugs anteriores redirigen permanentemente a esas páginas.
 
 ## Crear una sección o artículo
