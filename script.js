@@ -24,8 +24,9 @@ const photoInput = document.querySelector("#photos");
 const imagePreview = document.querySelector("#image-preview");
 const playlistInput = document.querySelector("#playlist-url");
 const formStatus = document.querySelector("#form-status");
+const finishOrderLink = document.querySelector("#finish-order");
 
-if (orderForm && photoInput && imagePreview && playlistInput && formStatus) {
+if (orderForm && photoInput && imagePreview && playlistInput && formStatus && finishOrderLink) {
   photoInput.addEventListener("change", () => {
     for (const preview of imagePreview.querySelectorAll("img")) {
       URL.revokeObjectURL(preview.src);
@@ -84,7 +85,8 @@ if (orderForm && photoInput && imagePreview && playlistInput && formStatus) {
     ].join("\n");
     const mailto = `mailto:admin@hitstermyplaylist.com?subject=${encodeURIComponent("Pedido HitsterMyPlaylist")}&body=${encodeURIComponent(body)}`;
 
-    formStatus.textContent = "Se abrirá tu aplicación de correo. Adjunta las fotografías y envía el mensaje para completar el envío de tus datos.";
+    formStatus.textContent = "Se abrirá tu aplicación de correo. Adjunta las fotografías y envía el mensaje; después vuelve aquí para terminar.";
+    finishOrderLink.hidden = false;
     window.location.href = mailto;
   });
 }
