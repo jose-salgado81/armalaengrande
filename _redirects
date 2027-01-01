@@ -1,0 +1,12 @@
+/productos/vasos-para-whisky/* / 301
+/blog/como-elegir-vasos-whisky/* / 301
+/blog/hitster-con-tus-playlists/* /productos/hitstermyplaylist/:splat 301
+/blog/precio-hitster/* /blog/donde-comprar-hitster/ 301
+/blog/version-hitster/* /blog/donde-comprar-hitster/ 301
+/blog/que-incluye-hitster-original/* /blog/donde-comprar-hitster/ 301
+/blog/vale-la-pena-hitster/* /blog/donde-comprar-hitster/ 301
+/blog/que-necesitas-para-jugar-hitster/* /blog/donde-comprar-hitster/ 301
+/blog/como-se-juega-hitster/* /blog/que-es-hitster/ 301
+/blog/hitstermyplaylist /productos/hitstermyplaylist/ 301
+/blog/hitstermyplaylist/ /productos/hitstermyplaylist/ 301
+/blog/hitstermyplaylist/* /productos/hitstermyplaylist/:splat 301

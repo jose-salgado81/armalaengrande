@@ -1,19 +1,22 @@
 # Armala en Grande
 
-Blog en español con secciones organizadas por producto o categoría. Cada sección agrupa artículos que responden preguntas concretas y pueden compartirse o usarse como destino de un anuncio.
+Sitio en español con productos propios y guías organizadas por producto o categoría. Cada guía responde una pregunta concreta y puede compartirse o usarse como destino de un anuncio.
 
 ## Desarrollo y publicación
 
-Abre `index.html` en un navegador o sirve la carpeta con cualquier servidor estático. No se necesitan dependencias ni un paso de compilación. Vercel puede desplegar el sitio directamente desde la raíz del repositorio; cada carpeta con `index.html` se publica en su propia ruta.
+Abre `index.html` en un navegador o sirve la carpeta con cualquier servidor estático. No se necesitan dependencias ni un paso de compilación. Cloudflare Pages despliega el repositorio desde la raíz: deja vacío el comando de compilación y usa `.` como directorio de salida. Las rutas antiguas se mantienen en el archivo `_redirects` de la raíz.
 
 ## Estructura del contenido
 
 - `index.html`: portada con las secciones de productos.
-- `productos/hitster/index.html`: índice de cinco artículos sobre Hitster, incluido HitsterMyPlaylist y los unboxings de sus versiones.
+- `productos/hitster/index.html`: índice de las guías sobre Hitster y un enlace separado al producto propio.
+- `productos/hitstermyplaylist/index.html`: página del producto HitsterMyPlaylist, con detalles y acceso al pedido.
+- `productos/hitstermyplaylist/comprar/`: pago y formulario para personalizar el producto.
+- `blog/por-que-creamos-hitstermyplaylist/index.html`: artículo editorial sobre la idea detrás del producto; no sustituye a su página comercial.
 - La portada incluye un espacio genérico para anunciar una próxima sección, sin atribuirle un producto.
 - `blog/<slug>/index.html`: una página independiente por artículo.
-- HitsterMyPlaylist está en `/blog/hitstermyplaylist/`; el slug anterior redirige a la página nueva.
-- El pago de HitsterMyPlaylist usa un enlace alojado; configura su URL de regreso como `https://armalaengrande.vercel.app/blog/hitstermyplaylist/comprar/?payment=success` para abrir el formulario de personalización. El formulario prepara un correo manual: el cliente adjunta las fotos y lo envía; después puede ir a `/blog/hitstermyplaylist/comprar/gracias/`. Sustituye el enlace de prueba en `blog/hitstermyplaylist/comprar/index.html` antes de aceptar pagos reales.
+- El pago de HitsterMyPlaylist usa un enlace alojado; configura su URL de regreso como `https://armalaengrande.com/productos/hitstermyplaylist/comprar/?payment=success` para abrir el formulario de personalización. El formulario prepara un correo manual: el cliente adjunta las fotos y lo envía; después puede ir a `/productos/hitstermyplaylist/comprar/gracias/`. Sustituye el enlace de prueba en `productos/hitstermyplaylist/comprar/index.html` y configura la URL de regreso en el proveedor de pago antes de aceptar pagos reales.
+- Las antiguas rutas de producto y compra bajo `/blog/hitstermyplaylist/` redirigen a las nuevas rutas `/productos/hitstermyplaylist/` y `/productos/hitstermyplaylist/comprar/`. El artículo editorial tiene su propia URL para no confundirlo con la ficha comercial.
 - Los artículos de compra, precio, versiones, contenido y requisitos están consolidados en `/blog/donde-comprar-hitster/`; la guía de juego está en `/blog/que-es-hitster/`. Sus slugs anteriores redirigen permanentemente a esas páginas.
 
 ## Crear una sección o artículo
