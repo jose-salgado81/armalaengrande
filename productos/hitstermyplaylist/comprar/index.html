@@ -19,6 +19,7 @@
       .checkout-header { max-width: 760px; margin-bottom: 28px; }
       .checkout-header h1 { margin: 8px 0 14px; font-family: var(--serif); font-size: clamp(38px, 5vw, 62px); line-height: 1.05; }
       .checkout-header p { max-width: 650px; color: #56665d; line-height: 1.7; }
+      .checkout-product-image { display: block; width: min(100%, 520px); height: auto; margin: 18px 0; border: 1px solid var(--line); border-radius: 6px; }
       .checkout-steps-section { max-width: 900px; margin-bottom: 30px; }
       .checkout-steps-section h2 { margin: 0 0 14px; font-family: var(--serif); font-size: 28px; }
       .checkout-steps li p { font-size: 12px; }
@@ -81,6 +82,7 @@
       <section class="checkout-panel" id="payment-step" aria-labelledby="payment-title">
         <h2 id="payment-title">Paso 1: completa tu pago</h2>
         <p>El precio del producto es <strong>$400 MXN</strong>. El pago se procesa en la página segura del proveedor.</p>
+        <img class="checkout-product-image" src="/assets/hmypdemo.webp" alt="Ejemplo de un HitsterMyPlaylist terminado: caja personalizada, cartas con códigos QR y dedicatoria." width="1824" height="1376" loading="lazy" decoding="async">
         <div class="checkout-price"><span>HitsterMyPlaylist</span><strong>$400 MXN</strong></div>
         <a class="button button-dark" href="https://buy.stripe.com/test_5kQ28seYVboPgGZ4UMejK00">Continuar al pago <span aria-hidden="true">→</span></a>
       </section>
