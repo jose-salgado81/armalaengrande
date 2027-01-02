@@ -13,6 +13,9 @@
       .checkout-header { max-width: 760px; margin-bottom: 28px; }
       .checkout-header h1 { margin: 8px 0 14px; font-family: var(--serif); font-size: clamp(38px, 5vw, 62px); line-height: 1.05; }
       .checkout-header p { max-width: 650px; color: #56665d; line-height: 1.7; }
+      .checkout-steps-section { max-width: 900px; margin-bottom: 30px; }
+      .checkout-steps-section h2 { margin: 0 0 14px; font-family: var(--serif); font-size: 28px; }
+      .checkout-steps li p { font-size: 12px; }
       .checkout-panel { max-width: 760px; border: 1px solid var(--line); background: #fffdf7; padding: 28px; }
       .checkout-panel h2 { margin: 0 0 14px; font-family: var(--serif); font-size: 30px; }
       .checkout-panel p { line-height: 1.7; }
@@ -50,6 +53,24 @@
         <h1>Tu música, tus recuerdos, tu juego.</h1>
         <p>Primero completa el pago seguro en nuestro proveedor. Al regresar aquí podrás enviarnos la playlist, el texto y las fotografías para personalizar tu caja.</p>
       </header>
+
+      <section class="checkout-steps-section" aria-labelledby="checkout-steps-title">
+        <h2 id="checkout-steps-title">¿Qué pasa después del pago?</h2>
+        <ol class="post-steps post-steps-visual checkout-steps">
+          <li>
+            <div class="post-step-top"><span class="post-step-number">01</span><span class="post-step-icon step-icon-cards" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="24" height="18" rx="2"></rect><path d="M4 13h24M8 20h6"></path></svg></span></div>
+            <p><b>Completa tu pago.</b> El pago de $400 MXN se procesa en la página segura del proveedor.</p>
+          </li>
+          <li>
+            <div class="post-step-top"><span class="post-step-number">02</span><span class="post-step-icon step-icon-scan" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h20M6 14h13M6 20h10"></path><circle cx="23" cy="22" r="4"></circle><path d="M23 20v4l2 1"></path></svg></span></div>
+            <p><b>Comparte tu playlist.</b> Al volver aquí, pega el enlace público de tu playlist de Spotify. No necesitas enviarlo antes de comprar.</p>
+          </li>
+          <li>
+            <div class="post-step-top"><span class="post-step-number">03</span><span class="post-step-icon step-icon-timeline" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10 12-6 12 6v14H4z"></path><path d="m4 10 12 6 12-6M16 16v8"></path></svg></span></div>
+            <p><b>Personaliza tu caja.</b> En el mismo formulario dinos el nombre, la dedicatoria y si es un regalo. Luego adjunta de 1 a 4 fotos al correo que se preparará.</p>
+          </li>
+        </ol>
+      </section>
 
       <section class="checkout-panel" id="payment-step" aria-labelledby="payment-title">
         <h2 id="payment-title">Paso 1: completa tu pago</h2>
